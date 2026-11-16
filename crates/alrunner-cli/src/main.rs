@@ -4,6 +4,7 @@
 //! points: `main`.
 
 mod affected;
+mod app_secrets;
 mod apps;
 mod args;
 mod bcapps;
