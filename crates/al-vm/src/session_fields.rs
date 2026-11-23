@@ -315,6 +315,7 @@ macro_rules! session_fields {
                 xp_unlinked_passes => |s: &Session| s.xp_unlinked_passes.is_empty(),
                 xp_link_hidden => |s: &Session| s.xp_link_hidden.is_empty(),
                 call_stack => |s: &Session| s.call_stack.is_empty(),
+                field_captions_running => |s: &Session| s.field_captions_running.is_empty(),
                 runner_frames => |s: &Session| s.runner_frames.is_empty(),
                 fault_site => |s: &Session| s.fault_site.is_empty(),
                 fault_site_lost => |s: &Session| !s.fault_site_lost,

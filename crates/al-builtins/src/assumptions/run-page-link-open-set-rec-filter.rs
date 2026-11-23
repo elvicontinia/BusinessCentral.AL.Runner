@@ -5,7 +5,7 @@ RunPageLinkOpenSetRecFilter => {
     probe: "A table with a one-field key and a field of a second key; a host list with actions that open a Card through RunPageLink on the key with and without RunPageView = sorting(<key>), a Card through RunPageLink on the other field, and a List through RunPageLink on the key; each target's OnOpenPage logs Rec's linked and other fields, GetFilter and GetFilters, calls Rec.SetRecFilter(), and logs GetFilter of both fields, GetFilters and Count; the test then reads the page's row and Next. Measured as a partner probe; the corpus probe (the file below) is still to be written. Still wanted: a key of several fields with the link on part of it, another filter group, a RunPageView with another sorting, BC 27 and 28.",
     awaiting: Awaiting {
         issues: &[],
-        files: &["tests/al-language/testpage/RunPageLinkOpenSetRecFilter.al"],
+        cases: &["no-open-probe:RunPageLinkOpenSetRecFilter"],
         since: "2026-11-23",
     },
 }
