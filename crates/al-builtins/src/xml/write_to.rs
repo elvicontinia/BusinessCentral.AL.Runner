@@ -154,12 +154,49 @@ pub(super) enum OutDecl {
 ///   `no` is kept as written (`yes` also with those options), and `utf-16` with standalone empty or `yes`, and an empty
 ///   encoding with standalone empty, are written in UTF-16 LE with its byte order mark, the declaration as written.
 ///
+/// - read by `ReadFrom` and written without XmlWriteOptions, with white space or comments outside the root element
+///   ([`nodes_outside_root`]): as the shapes above, except `encoding="utf-16"` (assumption
+///   `xml-write-to-outstream-outer-whitespace`).
+///
 /// Anything else is not pinned.
 pub(super) fn outstream_declaration(h: &Handle, options: Option<&Value>) -> Option<OutDecl> {
-    let kids = children_of(h);
-    if kids.len() != 1 || !with(&kids[0], |d| matches!(d, XData::Element { .. })) {
+    let outside = nodes_outside_root(&children_of(h))?;
+    if outside && options.is_some() {
         return None;
     }
+    let decl = written_declaration(h, options, outside)?;
+    // A utf-16 declaration with nodes outside the root was measured only for a document read from a text: from a stream, BC
+    // fails at the read (probe cells DeclUtf16NewlineRoot_Stream*) where ReadFrom here succeeds, and this write cannot tell
+    // the two apart.
+    if outside && matches!(decl, OutDecl::Utf16) {
+        return None;
+    }
+    if outside {
+        crate::assumptions::assume(crate::assumptions::Assumption::XmlWriteToOutstreamOuterWhitespace);
+    }
+    Some(decl)
+}
+
+/// Whether a document's children hold nodes besides its root element: `Some(false)` for the root alone, `Some(true)` for
+/// the shapes the probe of assumption `xml-write-to-outstream-outer-whitespace` measured (white space text before and after
+/// the root, comments before it), `None` for every other shape.
+fn nodes_outside_root(kids: &[Handle]) -> Option<bool> {
+    let is_root = |k: &Handle| with(k, |d| matches!(d, XData::Element { .. }));
+    let root = kids.iter().position(is_root)?;
+    let measured = kids.iter().enumerate().all(|(i, k)| {
+        i == root
+            || with(k, |d| match d {
+                XData::Text(s) => s.chars().all(|c| matches!(c, ' ' | '\t' | '\r' | '\n')),
+                XData::Comment(_) => i < root,
+                _ => false,
+            })
+    });
+    measured.then_some(kids.len() > 1)
+}
+
+/// What `WriteTo(OutStream)` does with the declaration (see [`outstream_declaration`]); `outside`: the document has nodes
+/// outside its root, measured only for a read declaration or none.
+fn written_declaration(h: &Handle, options: Option<&Value>, outside: bool) -> Option<OutDecl> {
     // Options: none, or a value that `PreserveWhitespace(true)` set (it writes unindented).
     let preserve = match options {
         None => false,
@@ -201,7 +238,7 @@ pub(super) fn outstream_declaration(h: &Handle, options: Option<&Value>) -> Opti
             encoding,
             standalone,
             explicit: true,
-        } if version == "1.0" => match (encoding.as_str(), standalone.as_str(), preserve) {
+        } if version == "1.0" && !outside => match (encoding.as_str(), standalone.as_str(), preserve) {
             ("UTF-8", "yes", _) | ("UTF-8", "no", false) => {
                 // Pinned by corpus:"LT DE Xml Declaration Encoding" TV_WriteToOutStream_BuiltWithoutDeclaration_Options, TV_WriteToOutStream_Utf8Declaration_OtherStreams, TV_WriteToOutStream_Utf16AndNoEncodingDeclarations, TV_XmlWriteOptions_AsContent_DocumentAdd (was assumption `xml-write-to-outstream-built`).
                 Some(OutDecl::Keep)
