@@ -33,6 +33,10 @@ const NOT_COMPILE: &[(&str, &str)] = &[
     ("ALRUNNER_DOTNET_FRESH", "the .NET sidecar of the run phase"),
     ("ALRUNNER_DOTNET_REUSE", "the .NET sidecar of the run phase"),
     (
+        "ALRUNNER_INSTALL_STACK",
+        "the run phase: the stack of an install routine that failed",
+    ),
+    (
         "ALRUNNER_LOGIN_REPLAY_MAX_IMAGES",
         "the run phase: the most login starts an engine keeps",
     ),
