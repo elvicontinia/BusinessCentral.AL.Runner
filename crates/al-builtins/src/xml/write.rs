@@ -500,8 +500,14 @@ pub(super) fn serialize_with(h: &Handle, indent: bool) -> Result<String, Signal>
                 Some(s) => {
                     // A line end read right after the document's own declaration (one that names an encoding) is written on a
                     // line of its own: the declaration ends its line first (corpus:"LT XmT Doc ReadWrite"/WriteTo_OutStream_RoundTrip WriteTo_OutStream_RoundTrip `reread_out`).
-                    // Other white space there is written as before.
-                    if i == 0 && has_decl && s == "\n" {
+                    // A single space there does the same (assumption `xml-write-to-outstream-outer-whitespace`, probe cell
+                    // DeclUtf8SpaceBoth). Other white space there is written as before.
+                    if i == 0 && has_decl && (s == "\n" || s == " ") {
+                        if s == " " {
+                            crate::assumptions::assume(
+                                crate::assumptions::Assumption::XmlWriteToOutstreamOuterWhitespace,
+                            );
+                        }
                         w.push_text("\n");
                     }
                     let mut esc = String::new();

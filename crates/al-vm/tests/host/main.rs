@@ -37,3 +37,4 @@ mod task_scheduler;
 mod task_scheduler_after_commit;
 mod xml_read_bom;
 mod xml_read_stream_options;
+mod xml_write_to_outer_whitespace;
