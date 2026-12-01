@@ -1,0 +1,16 @@
+{
+  "id": "8b6e2d41-93c7-4f0a-b5e1-6a2f9d3c7e10",
+  "name": "Neighbors Xml Outer Whitespace",
+  "publisher": "AL Runner",
+  "version": "1.0.0.0",
+  "platform": "29.0.0.0",
+  "application": "29.0.0.0",
+  "runtime": "16.0",
+  "idRanges": [
+    {
+      "from": 50300,
+      "to": 50309
+    }
+  ],
+  "dependencies": []
+}

@@ -1,0 +1,9 @@
+# key	entry
+Xml Outer Neighbors::CommentBeforeRoot_Text	ASSUMED xml-write-to-outstream-outer-whitespace (probe codeunit 69900, BC 29)
+Xml Outer Neighbors::CrLfBothSides_StreamPreserveFalse	ASSUMED xml-write-to-outstream-outer-whitespace (probe codeunit 69900, BC 29)
+Xml Outer Neighbors::DeclarationWithoutEncoding_Stream	ASSUMED xml-write-to-outstream-outer-whitespace (probe codeunit 69900, BC 29)
+Xml Outer Neighbors::LineFeedAfterDeclaration_StreamPreserveTrue	ASSUMED xml-write-to-outstream-outer-whitespace (probe codeunit 69900, BC 29)
+Xml Outer Neighbors::LineFeedsAfterRoot_Text	ASSUMED xml-write-to-outstream-outer-whitespace (probe codeunit 69900, BC 29)
+Xml Outer Neighbors::NoDeclaration_TextPreserveTrue	ASSUMED xml-write-to-outstream-outer-whitespace (probe codeunit 69900, BC 29)
+Xml Outer Neighbors::SpaceBothSides_Text	ASSUMED xml-write-to-outstream-outer-whitespace (probe codeunit 69900, BC 29)
+Xml Outer Neighbors::WriteToText_SpaceAfterDeclaration	ASSUMED xml-write-to-outstream-outer-whitespace (probe codeunit 69900, BC 29)
